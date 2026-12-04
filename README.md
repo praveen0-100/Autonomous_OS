@@ -57,7 +57,8 @@ end-to-end workflows, rejected-deploy safety, and founder-only controls.
 
 ## Reference package
 
-`reference/acos-v1.0/` holds the original contents of `acos-v1.0.tar.gz`: the Python reference backend,
+`reference/` also keeps the two original source files: `Autonomous Company Operating System.md` (the blueprint;
+the same text is in `config/blueprint.md`) and `acos-v1.0.tar.gz`. `reference/acos-v1.0/` holds the unpacked contents of `acos-v1.0.tar.gz`: the Python reference backend,
 database schemas, docs, apps and agent manifests that this OS was ported from. It is shown read-only in
 **Files → Reference**. The running OS does not need it.
 
