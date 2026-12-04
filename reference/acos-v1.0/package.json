@@ -1,0 +1,15 @@
+{
+  "name": "acos-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/founder-console",
+    "apps/customer-portal",
+    "apps/public-website"
+  ],
+  "scripts": {
+    "dev:console": "npm --workspace=apps/founder-console run dev",
+    "dev:portal": "npm --workspace=apps/customer-portal run dev",
+    "build": "npm --workspaces run build"
+  }
+}

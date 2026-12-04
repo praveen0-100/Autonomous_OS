@@ -1,0 +1,37 @@
+name: ACOS CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Type checks
+        run: mypy backend
+
+      - name: Unit, Integration, and Security tests
+        run: PYTHONPATH=. python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Build validation
+        run: python -m compileall backend workers integrations

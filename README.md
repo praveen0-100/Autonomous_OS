@@ -55,4 +55,10 @@ It uses `claude-opus-5-5`. Confidential tasks are never sent to the cloud.
 `npm test` covers manifest and policy validation, the security acceptance gates, the AI evaluations,
 end-to-end workflows, rejected-deploy safety, and founder-only controls.
 
+## Reference package
+
+`reference/acos-v1.0/` holds the original contents of `acos-v1.0.tar.gz`: the Python reference backend,
+database schemas, docs, apps and agent manifests that this OS was ported from. It is shown read-only in
+**Files → Reference**. The running OS does not need it.
+
 State is kept in `data/acos-state.json`. The server listens on 127.0.0.1 only.

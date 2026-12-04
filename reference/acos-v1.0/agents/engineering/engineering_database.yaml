@@ -1,0 +1,38 @@
+agent:
+  id: engineering.database
+  code: A09
+  version: 1.0.0
+  name: Database Engineer
+  department: engineering
+  owner: engineering
+  purpose: Database schema and migration proposals
+  runtime:
+    type: python_agent
+    execution_zone: isolated_worker
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: coding
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - repository.read
+  - engineering.branch.create
+  - migration.propose
+  - engineering.pr.create
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - production.deploy
+  - permission.modify
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - protected_branch_merge
+    - production_deployment
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

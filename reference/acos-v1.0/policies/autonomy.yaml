@@ -1,0 +1,94 @@
+policy_version: "1.0"
+
+defaults:
+  agent_access: deny
+  tool_access: deny
+  tenant_access: isolated
+
+actions:
+  knowledge.read:
+    risk: R0
+    allowed_agents:
+      - "*"
+    approval: none
+
+  support.ticket.read:
+    risk: R0
+    allowed_agents:
+      - support.agent
+      - customer_success.agent
+      - executive.orchestrator
+    approval: none
+
+  support.ticket.create:
+    risk: R1
+    allowed_agents:
+      - support.agent
+      - customer_success.agent
+    approval: none
+
+  support.ticket.resolve:
+    risk: R2
+    allowed_agents:
+      - support.agent
+    approval: none
+
+  crm.lead.qualify:
+    risk: R2
+    allowed_agents:
+      - sales.agent
+      - marketing.strategist
+    approval: none
+
+  billing.refund.execute:
+    risk: R2
+    allowed_agents:
+      - finance.analyst
+      - support.agent
+    constraints:
+      require_verified_payment: true
+      require_original_transaction: true
+      max_amount_usd: 10.0
+      one_refund_per_transaction: true
+    approval: conditional
+
+  engineering.branch.create:
+    risk: R1
+    allowed_agents:
+      - engineering.backend
+      - engineering.frontend
+      - engineering.database
+    approval: none
+
+  engineering.pr.create:
+    risk: R1
+    allowed_agents:
+      - engineering.backend
+      - engineering.frontend
+      - engineering.database
+    approval: none
+
+  engineering.production.deploy:
+    risk: R3
+    allowed_agents:
+      - release.manager
+    conditions:
+      all_quality_gates_pass: true
+      staging_verified: true
+      rollback_ready: true
+    approval: founder
+
+  security.permissions.modify:
+    risk: R4
+    allowed_agents: []
+    approval: founder
+
+  finance.company_funds.transfer:
+    risk: R4
+    allowed_agents: []
+    approval: founder
+
+  customer.data.delete:
+    risk: R3
+    allowed_agents: []
+    approval: founder

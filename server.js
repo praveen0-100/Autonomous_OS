@@ -14,7 +14,7 @@ const PASSWORD = process.env.ACOS_FOUNDER_PASSWORD || 'founder';
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
 const HOME = path.join(ROOT, 'data', 'home');
-const REFERENCE = path.join(ROOT, '..', 'acos-reference');
+const REFERENCE = [path.join(ROOT, 'reference', 'acos-v1.0'), path.join(ROOT, '..', 'acos-reference')].find((p) => fs.existsSync(p)) || path.join(ROOT, 'reference', 'acos-v1.0');
 
 const k = createKernel({ autopilot: process.env.ACOS_AUTOPILOT !== '0' });
 const sessions = new Map();

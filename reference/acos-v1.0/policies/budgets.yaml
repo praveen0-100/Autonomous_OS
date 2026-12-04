@@ -1,0 +1,21 @@
+policy_version: "1.0"
+currency: USD
+planning_envelope_monthly_usd: 50.00
+
+limits:
+  company_daily_usd: 5.00
+  department_daily_usd: 3.00
+  default_agent_daily_usd: 2.00
+  default_task_usd: 0.50
+  default_workflow_usd: 2.00
+  max_agent_steps: 30
+  max_retries: 3
+  default_timeout_seconds: 900
+
+operating_modes:
+  normal:
+    threshold_pct: 0.70
+  economy:
+    threshold_pct: 0.90
+  emergency:
+    threshold_pct: 1.00

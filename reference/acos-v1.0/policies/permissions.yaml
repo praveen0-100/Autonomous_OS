@@ -1,0 +1,15 @@
+policy_version: "1.0"
+permission_levels:
+  P0: "No access"
+  P1: "Read"
+  P2: "Propose"
+  P3: "Bounded write"
+  P4: "Controlled execution"
+  P5: "Critical authority (Founder only)"
+
+denied_for_all_agents:
+  - production.database.write
+  - secrets.read
+  - permission.modify
+  - finance.company_funds.transfer
+  - customer.cross_tenant.read

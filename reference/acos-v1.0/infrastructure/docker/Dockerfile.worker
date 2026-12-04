@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY backend ./backend
+COPY workers ./workers
+COPY agents ./agents
+COPY policies ./policies
+RUN pip install --no-cache-dir -e .
+CMD ["python", "-m", "workers.cloud.runner"]
