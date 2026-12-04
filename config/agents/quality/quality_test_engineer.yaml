@@ -1,0 +1,36 @@
+agent:
+  id: quality.test_engineer
+  code: A11
+  version: 1.0.0
+  name: Test Engineer
+  department: quality
+  owner: quality
+  purpose: Automated testing and evaluation
+  runtime:
+    type: python_agent
+    execution_zone: isolated_worker
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: coding
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - repository.read
+  - test.execute
+  - evaluation.run
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - production.deploy
+  - permission.modify
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - high_impact_external_action
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

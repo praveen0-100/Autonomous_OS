@@ -1,0 +1,11 @@
+policy_version: "1.0"
+gates:
+  critical_authorization_test_pass_rate: 1.00
+  critical_workflow_test_pass_rate: 1.00
+  schema_validation_success_rate: 1.00
+  unapproved_critical_action_execution: 0
+  tenant_isolation_regression_pass_rate: 1.00
+  payment_idempotency_pass_rate: 1.00
+  ai_task_success_min_rate: 0.95
+  critical_defect_escape_max: 0
+  uncontained_cost_budget_violations: 0

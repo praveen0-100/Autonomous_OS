@@ -1,0 +1,40 @@
+agent:
+  id: engineering.frontend
+  code: A08
+  version: 1.0.0
+  name: Frontend Engineer
+  department: engineering
+  owner: engineering
+  purpose: Frontend development within isolated workspace
+  runtime:
+    type: python_agent
+    execution_zone: isolated_worker
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: coding
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - repository.read
+  - engineering.branch.create
+  - file.write_sandbox
+  - test.execute
+  - engineering.pr.create
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - production.deploy
+  - payment.execute
+  - permission.modify
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - protected_branch_merge
+    - production_deployment
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

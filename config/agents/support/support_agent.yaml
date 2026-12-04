@@ -1,0 +1,38 @@
+agent:
+  id: support.agent
+  code: A17
+  version: 1.0.0
+  name: Support Agent
+  department: support
+  owner: support
+  purpose: Customer issue resolution
+  runtime:
+    type: python_agent
+    execution_zone: cloud_worker
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: general
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - knowledge.read
+  - support.ticket.read
+  - support.ticket.create
+  - support.ticket.resolve
+  - billing.refund.execute
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - customer.cross_tenant.read
+  - permission.modify
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - high_impact_external_action
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

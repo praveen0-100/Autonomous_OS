@@ -1,0 +1,268 @@
+policy_version: "1.1"
+
+# ACOS autonomy policy. Default deny: any action not listed here is refused.
+# Risk: R0 read-only, R1 reversible, R2 bounded external, R3 high impact, R4 critical.
+
+defaults:
+  agent_access: deny
+  tool_access: deny
+  tenant_access: isolated
+
+actions:
+  # ---------- R0: read-only ----------
+  knowledge.read:
+    risk: R0
+    allowed_agents:
+      - "*"
+    approval: none
+
+  research.read:
+    risk: R0
+    allowed_agents:
+      - strategy.market_researcher
+    approval: none
+
+  analytics.read:
+    risk: R0
+    allowed_agents:
+      - strategy.business_analyst
+    approval: none
+
+  metrics.read:
+    risk: R0
+    allowed_agents:
+      - operations.analyst
+    approval: none
+
+  feedback.read:
+    risk: R0
+    allowed_agents:
+      - product.ux_researcher
+    approval: none
+
+  repository.read:
+    risk: R0
+    allowed_agents:
+      - engineering.architect
+      - engineering.backend
+      - engineering.frontend
+      - engineering.database
+      - quality.code_reviewer
+      - quality.test_engineer
+      - security.analyst
+    approval: none
+
+  billing.report.read:
+    risk: R0
+    allowed_agents:
+      - finance.analyst
+    approval: none
+
+  support.ticket.read:
+    risk: R0
+    allowed_agents:
+      - support.agent
+      - customer_success.agent
+      - executive.orchestrator
+    approval: none
+
+  pr.review:
+    risk: R0
+    allowed_agents:
+      - quality.code_reviewer
+    approval: none
+
+  security.scan:
+    risk: R0
+    allowed_agents:
+      - security.analyst
+    approval: none
+
+  # ---------- R1: reversible, low impact ----------
+  workflow.coordinate:
+    risk: R1
+    allowed_agents:
+      - executive.orchestrator
+    approval: none
+
+  task.dispatch:
+    risk: R1
+    allowed_agents:
+      - executive.orchestrator
+    approval: none
+
+  support.ticket.create:
+    risk: R1
+    allowed_agents:
+      - support.agent
+      - customer_success.agent
+    approval: none
+
+  onboarding.guide:
+    risk: R1
+    allowed_agents:
+      - customer_success.agent
+    approval: none
+
+  proposal.create:
+    risk: R1
+    allowed_agents:
+      - strategy.business_analyst
+      - product.ux_researcher
+    approval: none
+
+  requirement.propose:
+    risk: R1
+    allowed_agents:
+      - product.owner
+    approval: none
+
+  roadmap.propose:
+    risk: R1
+    allowed_agents:
+      - product.owner
+    approval: none
+
+  architecture.propose:
+    risk: R1
+    allowed_agents:
+      - engineering.architect
+    approval: none
+
+  migration.propose:
+    risk: R1
+    allowed_agents:
+      - engineering.database
+    approval: none
+
+  campaign.propose:
+    risk: R1
+    allowed_agents:
+      - marketing.strategist
+    approval: none
+
+  content.draft:
+    risk: R1
+    allowed_agents:
+      - marketing.content_creator
+    approval: none
+
+  engineering.branch.create:
+    risk: R1
+    allowed_agents:
+      - engineering.backend
+      - engineering.frontend
+      - engineering.database
+    approval: none
+
+  file.write_sandbox:
+    risk: R1
+    allowed_agents:
+      - engineering.backend
+      - engineering.frontend
+    approval: none
+
+  test.execute:
+    risk: R1
+    allowed_agents:
+      - engineering.backend
+      - engineering.frontend
+      - quality.test_engineer
+    approval: none
+
+  engineering.pr.create:
+    risk: R1
+    allowed_agents:
+      - engineering.backend
+      - engineering.frontend
+      - engineering.database
+    approval: none
+
+  evaluation.run:
+    risk: R1
+    allowed_agents:
+      - quality.test_engineer
+    approval: none
+
+  incident.triage:
+    risk: R1
+    allowed_agents:
+      - operations.analyst
+    approval: none
+
+  release.prepare:
+    risk: R1
+    allowed_agents:
+      - release.manager
+    approval: none
+
+  # ---------- R2: bounded external action ----------
+  support.ticket.resolve:
+    risk: R2
+    allowed_agents:
+      - support.agent
+    approval: none
+
+  crm.lead.qualify:
+    risk: R2
+    allowed_agents:
+      - sales.agent
+      - marketing.strategist
+    approval: none
+
+  crm.lead.write_bounded:
+    risk: R2
+    allowed_agents:
+      - sales.agent
+    approval: none
+
+  billing.refund.execute:
+    risk: R2
+    allowed_agents:
+      - finance.analyst
+      - support.agent
+    constraints:
+      require_verified_payment: true
+      require_original_transaction: true
+      max_amount_usd: 10.0
+      one_refund_per_transaction: true
+    approval: conditional
+
+  incident.contain:
+    risk: R2
+    allowed_agents:
+      - security.analyst
+    approval: none
+
+  staging.deploy:
+    risk: R2
+    allowed_agents:
+      - release.manager
+    approval: none
+
+  # ---------- R3: high impact (approval required) ----------
+  engineering.production.deploy:
+    risk: R3
+    allowed_agents:
+      - release.manager
+    conditions:
+      all_quality_gates_pass: true
+      staging_verified: true
+      rollback_ready: true
+    approval: founder
+
+  customer.data.delete:
+    risk: R3
+    allowed_agents: []
+    approval: founder
+
+  # ---------- R4: critical (founder only, no agent may hold it) ----------
+  security.permissions.modify:
+    risk: R4
+    allowed_agents: []
+    approval: founder
+
+  finance.company_funds.transfer:
+    risk: R4
+    allowed_agents: []
+    approval: founder

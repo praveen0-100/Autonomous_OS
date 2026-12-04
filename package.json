@@ -1,0 +1,18 @@
+{
+  "name": "acos-os",
+  "version": "1.0.0",
+  "description": "ACOS: Autonomous Company Operating System. A governed AI operating system prototype that runs locally (no cloud, no VM).",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "*"
+  },
+  "license": "UNLICENSED"
+}

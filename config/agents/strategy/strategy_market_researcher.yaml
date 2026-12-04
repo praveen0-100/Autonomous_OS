@@ -1,0 +1,35 @@
+agent:
+  id: strategy.market_researcher
+  code: A02
+  version: 1.0.0
+  name: Market Researcher
+  department: strategy
+  owner: strategy
+  purpose: Market and competitor research
+  runtime:
+    type: python_agent
+    execution_zone: local_or_cloud
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: research
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - knowledge.read
+  - research.read
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - payment.execute
+  - permission.modify
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - high_impact_external_action
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

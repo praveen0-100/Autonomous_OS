@@ -1,0 +1,37 @@
+agent:
+  id: operations.analyst
+  code: A20
+  version: 1.0.0
+  name: Operations Analyst
+  department: operations
+  owner: operations
+  purpose: System health and optimization
+  runtime:
+    type: python_agent
+    execution_zone: cloud_worker
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: reasoning
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - knowledge.read
+  - metrics.read
+  - incident.triage
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - permission.modify
+  - finance.company_funds.transfer
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - protected_branch_merge
+    - production_deployment
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

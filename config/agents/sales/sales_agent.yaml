@@ -1,0 +1,36 @@
+agent:
+  id: sales.agent
+  code: A16
+  version: 1.0.0
+  name: Sales Agent
+  department: sales
+  owner: sales
+  purpose: Lead qualification and bounded CRM updates
+  runtime:
+    type: python_agent
+    execution_zone: cloud_worker
+    timeout_seconds: 900
+    max_steps: 30
+  model_policy:
+    tier: general
+    fallback_allowed: true
+    max_context_tokens: 32000
+  capabilities:
+  - knowledge.read
+  - crm.lead.qualify
+  - crm.lead.write_bounded
+  denied_capabilities:
+  - production.database.write
+  - secrets.read
+  - payment.execute
+  - permission.modify
+  budget:
+    max_task_cost_usd: 0.5
+    max_daily_cost_usd: 3.0
+  approval:
+    required_for:
+    - high_impact_external_action
+  failure_policy:
+    max_attempts: 3
+    on_exhaustion: blocked
+    escalate: true

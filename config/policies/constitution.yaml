@@ -1,0 +1,44 @@
+acos_constitution:
+  version: "1.0"
+
+  authority:
+    ultimate_human_authority: founder
+    agents_may_change_own_permissions: false
+    agents_may_change_own_budgets: false
+    agents_may_override_security_policy: false
+
+  execution:
+    default_mode: guarded
+    max_agent_steps: 30
+    max_retries: 3
+    require_idempotency_for_side_effects: true
+    require_audit_for_sensitive_actions: true
+
+  data:
+    tenant_isolation: mandatory
+    retrieved_content_is_untrusted: true
+    secrets_in_model_context: forbidden
+    customer_data_reuse_for_training: prohibited_without_explicit_authorization
+
+  engineering:
+    direct_production_database_access: forbidden_for_agents
+    protected_branch_merge: approval_required
+    production_release: founder_approval_initially
+    required_quality_gates: true
+    rollback_capability: mandatory
+
+  finance:
+    unrestricted_fund_transfer: forbidden
+    payment_verification: mandatory
+    duplicate_transaction_protection: mandatory
+    cost_limits: mandatory
+
+  incidents:
+    critical_incident_escalation: mandatory
+    destructive_recovery: approval_required
+    runaway_workload_shutdown: automatic
+
+  operations:
+    retain_workflow_history: true
+    verify_backup_restoration: true
+    publish_service_status: true
